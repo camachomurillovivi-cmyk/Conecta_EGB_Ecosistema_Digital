@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta EGB | Ecosistema Digital de Aprendizaje</title>
+<style>
+:root{--navy:#183b63;--blue:#3478b9;--sky:#eaf4fc;--purple:#7965b5;--mint:#e7f5ef;--ink:#243447;--muted:#68798c;--line:#dce6ef;--white:#fff;--gold:#f0b84b;--shadow:0 12px 32px rgba(25,59,99,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f4f8fc;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(115deg,#17395f,#3478b9);color:white;padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff22;display:grid;place-items:center;font-size:25px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#dbeafa;font-size:12px}
+.header-tag{font-size:12px;border:1px solid #ffffff66;padding:7px 12px;border-radius:20px}
+main{max-width:1160px;margin:28px auto;padding:0 18px 50px}.hero{background:linear-gradient(120deg,#e4f1fc,#f1edfb);border-radius:22px;padding:28px 30px;display:grid;grid-template-columns:1.5fr .8fr;gap:20px;align-items:center;margin-bottom:22px}
+.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;color:var(--navy);margin:0 0 12px}.hero p{margin:0;color:#52677d;max-width:690px}.hero-art{font-size:74px;text-align:center;filter:drop-shadow(0 8px 8px #183b6320)}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:var(--shadow);margin-bottom:20px}.panel h3,.card h3{margin:0 0 5px;color:var(--navy)}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8e5;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:88px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(.98)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:var(--blue);color:white}.secondary{background:#eaf2fa;color:var(--navy)}.success{background:#23845b;color:white}.ghost{background:transparent;color:var(--blue);border:1px solid #b8cde0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.student-chip{background:#edf4fb;color:var(--navy);padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.progress-wrap{height:9px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:12px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,#3478b9,#806bb9);transition:width .3s}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.level{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fbfdff}.level .num{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.7px}.level h4{margin:6px 0;color:var(--navy)}.level p{font-size:12px;color:var(--muted);margin:0 0 12px}.level.done{border-color:#72b69a;background:#f0faf5}.level.active{border:2px solid var(--blue);background:#f0f7fd}
+.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800;background:#edf3fa;color:#315f8b}
+.casebox{background:#f0f6fc;border-left:4px solid var(--blue);padding:17px;border-radius:10px;margin:15px 0}.casebox strong{color:var(--navy)}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.question{border:1px solid var(--line);border-radius:13px;padding:16px;margin:13px 0}.question h4{margin:0 0 12px;font-size:15px}.option{display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:9px;margin:5px 0;cursor:pointer}.option:hover{background:#f3f7fb}.option input{margin-top:4px;accent-color:var(--blue)}.feedback{padding:15px;border-radius:12px;margin-top:14px}.good{background:#e9f7ef;color:#1e6848}.needs{background:#fff5e5;color:#80571a}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f3f7fb;padding:16px;border-radius:13px;text-align:center}.metric strong{display:block;font-size:27px;color:var(--navy)}.metric span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--navy);background:#f4f8fc}
+footer{text-align:center;color:#8493a3;font-size:12px;padding:20px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{display:none}.grid,.levels,.result-grid{grid-template-columns:1fr}.panel{padding:17px}header{align-items:flex-start}.header-tag{display:none}}
+@media print{body{background:white}.no-print,header,.hero,#registration,#dashboard,#activity,.actions,footer{display:none!important}main{margin:0;padding:0;max-width:none}.panel,.card{box-shadow:none;border:0;padding:0}.report-print{display:block!important}#report{display:block!important}.report-print h2{color:#183b63}.report-print .metric{border:1px solid #ddd;background:white}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🧭</div><div><h1>CONECTA EGB</h1><p>Ecosistema Digital de Aprendizaje Adaptativo</p></div></div>
+ <div class="header-tag">DÉCIMO AÑO · EGB · ECUADOR</div>
+</header>
+<main>
+<section class="hero">
+ <div><span class="pill">APRENDER · APLICAR · TRANSFORMAR</span><h2>Tu aprendizaje se convierte en soluciones.</h2><p>Explora retos de tu entorno, desarrolla competencias y avanza por una ruta de aprendizaje en tres niveles. Cada desafío te ayuda a pensar, decidir y proponer soluciones.</p></div>
+ <div class="hero-art">📚💡🌱</div>
+</section>
+
+<section id="registration" class="panel">
+ <h3>¡Bienvenido/a a Conecta EGB!</h3><p class="sub">Registra tus datos para iniciar tu recorrido de aprendizaje.</p>
+ <div class="grid">
+  <div class="field"><label for="names">Nombres</label><input id="names" placeholder="Escribe tus nombres" autocomplete="given-name"></div>
+  <div class="field"><label for="surnames">Apellidos</label><input id="surnames" placeholder="Escribe tus apellidos" autocomplete="family-name"></div>
+  <div class="field"><label for="course">Curso / paralelo</label><input id="course" placeholder="Ej. Décimo A"></div>
+  <div class="field"><label for="institution">Institución educativa</label><input id="institution" value="Unidad Educativa General Vernaza"></div>
+ </div>
+ <div class="actions"><button class="primary" onclick="registerStudent()">Comenzar mi ruta →</button></div>
+ <p class="sub" style="margin:12px 0 0">Prototipo educativo: los datos se guardan únicamente en este navegador. Evita ingresar información sensible.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="topline"><div><h3>Mi ruta de aprendizaje</h3><p class="sub" id="welcome"></p></div><span class="student-chip" id="studentBadge"></span></div>
+  <div class="topline"><strong>Progreso general</strong><span id="progressText" class="sub">0 de 3 niveles completados</span></div>
+  <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+  <div class="levels">
+   <div class="level" id="levelCard1"><span class="num">Nivel 1</span><h4>Explorador básico</h4><p>Comprende conceptos e identifica información clave.</p><span class="pill">COMPRENDER</span><div class="actions"><button class="primary" id="levelBtn1" onclick="startLevel(0)">Iniciar nivel</button></div></div>
+   <div class="level" id="levelCard2"><span class="num">Nivel 2</span><h4>Solucionador medio</h4><p>Aplica conocimientos y analiza situaciones cotidianas.</p><span class="pill">APLICAR Y ANALIZAR</span><div class="actions"><button class="primary" id="levelBtn2" onclick="startLevel(1)" disabled>Bloqueado</button></div></div>
+   <div class="level" id="levelCard3"><span class="num">Nivel 3</span><h4>Innovador avanzado</h4><p>Argumenta decisiones y propone soluciones integrales.</p><span class="pill">EVALUAR Y CREAR</span><div class="actions"><button class="primary" id="levelBtn3" onclick="startLevel(2)" disabled>Bloqueado</button></div></div>
+  </div>
+ </div>
+ <div class="panel"><h3>¿Qué desarrollarás?</h3><p class="sub">Competencias transversales que se movilizan en los retos.</p><div class="grid"><div>🧠 Pensamiento crítico y resolución de problemas</div><div>🔢 Razonamiento lógico y matemático</div><div>🌱 Responsabilidad ambiental y ciudadanía</div><div>💬 Comunicación y argumentación</div><div>🤝 Colaboración y toma de decisiones</div><div>🔍 Indagación y análisis de información</div></div></div>
+</section>
+
+<section id="activity" class="panel hidden">
+ <div class="topline"><div><span class="pill" id="activityLevel"></span><h3 id="activityTitle"></h3><p class="sub" id="activitySubtitle"></p></div><span class="student-chip" id="activityScore">10 puntos posibles</span></div>
+ <div class="meta" id="activityTags"></div>
+ <div class="casebox" id="caseText"></div>
+ <form id="quizForm"></form>
+ <div class="actions no-print"><button class="primary" id="submitBtn" onclick="submitLevel(event)">Enviar respuestas</button><button class="secondary" onclick="backToDashboard()">Volver a la ruta</button></div>
+ <div id="levelFeedback"></div>
+</section>
+
+<section id="report" class="panel hidden report-print">
+ <div class="topline"><div><span class="pill">INFORME DE APRENDIZAJE</span><h2>Reporte individual de resultados</h2><p class="sub">Ecosistema Digital Conecta EGB · Décimo Año de EGB</p></div><div style="font-size:40px">🏅</div></div>
+ <div id="reportIdentity"></div>
+ <div class="result-grid" id="reportMetrics"></div>
+ <h3 style="margin-top:24px">Resultados por nivel</h3>
+ <table><thead><tr><th>Nivel</th><th>Resultado</th><th>Desempeño</th><th>Estado</th></tr></thead><tbody id="reportRows"></tbody></table>
+ <h3 style="margin-top:24px">Retroalimentación curricular y competencias</h3>
+ <div id="reportFeedback"></div>
+ <h3 style="margin-top:24px">Recomendaciones de mejora</h3><ul id="reportRecommendations"></ul>
+ <p class="sub" style="margin-top:24px">Este reporte corresponde a una evaluación formativa del prototipo. La calificación automática considera respuestas objetivas; las respuestas abiertas y propuestas de solución requieren valoración docente con una rúbrica.</p>
+ <div class="actions no-print"><button class="success" onclick="window.print()">⬇ Descargar / guardar como PDF</button><button class="secondary" onclick="backToDashboard()">Volver a mi ruta</button></div>
+</section>
+</main>
+<footer>CON ECTA EGB · Prototipo demostrativo de innovación educativa · Ecuador</footer>
+<script>
+const levels = [
+ {title:"Explorador básico",subtitle:"Reconoce información, conceptos y relaciones sencillas.",area:"Matemática · Ciencias Naturales · Lengua y Literatura",competency:"Razonamiento lógico, comprensión de información e identificación de problemas.",caseTitle:"Caso: El consumo de agua en la institución",caseText:"En una institución educativa se observa que varios grifos quedan abiertos durante el recreo. El consumo mensual de agua ha aumentado. El consejo estudiantil quiere comprender el problema antes de proponer una solución.",questions:[
+  {q:"¿Cuál es el problema principal descrito en el caso?",opts:["El aumento del consumo de agua por desperdicio","La falta de libros en la biblioteca","El exceso de estudiantes en el recreo"],a:0,why:"El caso señala grifos abiertos y aumento del consumo de agua."},
+  {q:"Si el consumo pasó de 80 a 100 unidades, ¿cuánto aumentó?",opts:["10 unidades","20 unidades","30 unidades"],a:1,why:"100 − 80 = 20 unidades."},
+  {q:"¿Qué fuente permitiría comprobar el consumo mensual?",opts:["Una opinión sin evidencia","El registro o factura de consumo de agua","Un afiche publicitario"],a:1,why:"La factura o registro aporta datos verificables."},
+  {q:"¿Qué acción inicial ayuda a comprender mejor la situación?",opts:["Observar y registrar cuándo se desperdicia agua","Cerrar toda la institución","Ignorar el problema"],a:0,why:"La observación y el registro permiten reunir evidencias."}
+ ]},
+ {title:"Solucionador medio",subtitle:"Aplica procedimientos, interpreta datos y compara alternativas.",area:"Matemática · Ciencias Naturales · Estudios Sociales",competency:"Análisis de datos, aplicación de conocimientos y toma de decisiones responsables.",caseTitle:"Caso: Una feria escolar sostenible",caseText:"Un curso organizará una feria para vender botellas reutilizables. Compra 40 unidades a $2,50 cada una y planea venderlas a $4,00. Debe calcular costos, ingresos y utilidad, y decidir cómo reducir residuos durante la actividad.",questions:[
+  {q:"¿Cuál es el costo total de comprar las 40 botellas?",opts:["$80","$100","$160"],a:1,why:"40 × $2,50 = $100."},
+  {q:"Si se venden las 40 botellas a $4, ¿cuál será el ingreso total?",opts:["$140","$160","$180"],a:1,why:"40 × $4 = $160."},
+  {q:"¿Cuál sería la utilidad antes de otros gastos?",opts:["$40","$60","$100"],a:0,why:"Ingresos $160 − costos $100 = $60. Revisa el cálculo: la respuesta correcta es $60.",fix:1},
+  {q:"¿Qué decisión favorece la sostenibilidad de la feria?",opts:["Entregar fundas plásticas en cada venta","Usar señalética reutilizable y evitar desechables","Mezclar todos los residuos"],a:1,why:"La señalética reutilizable y la reducción de desechables disminuyen residuos."}
+ ]},
+ {title:"Innovador avanzado",subtitle:"Evalúa alternativas, justifica decisiones y diseña soluciones.",area:"Ciencias Naturales · Estudios Sociales · Lengua y Literatura · Matemática",competency:"Pensamiento crítico, argumentación, ciudadanía activa y diseño de soluciones.",caseTitle:"Caso: Recuperación de un espacio comunitario",caseText:"En el barrio existe un terreno que acumula basura y agua estancada. Los vecinos desean convertirlo en un espacio verde. Hay un presupuesto limitado y diferentes opiniones sobre qué hacer primero. El equipo estudiantil debe priorizar acciones, justificar decisiones y proponer cómo evaluar los resultados.",questions:[
+  {q:"¿Qué debería realizar el equipo antes de ejecutar el proyecto?",opts:["Diagnosticar el lugar, escuchar a la comunidad y reconocer riesgos","Comprar plantas sin revisar el terreno","Construir sin consultar a nadie"],a:0,why:"Un diagnóstico participativo permite identificar necesidades, riesgos y recursos."},
+  {q:"¿Qué criterio es más adecuado para priorizar las acciones?",opts:["Elegir la opción más costosa","Considerar impacto, seguridad, costo y participación comunitaria","Escoger la idea de una sola persona"],a:1,why:"La decisión debe equilibrar impacto, viabilidad, seguridad y participación."},
+  {q:"¿Cuál es un indicador útil para evaluar el proyecto?",opts:["Cantidad de publicaciones en redes sin relación con el proyecto","Número de jornadas realizadas y reducción de residuos observada","Color favorito de los participantes"],a:1,why:"Los indicadores deben medir actividades y cambios vinculados con el objetivo."},
+  {q:"¿Qué propuesta integra mejor sostenibilidad y participación?",opts:["Organizar mingas, separar residuos, sembrar especies adecuadas y establecer turnos de cuidado","Sembrar y abandonar el espacio","Trasladar la basura a otro terreno"],a:0,why:"La propuesta combina participación, manejo responsable de residuos y mantenimiento."}
+ ]}
+];
+let student=null, results=[null,null,null], currentLevel=0;
+function registerStudent(){
+ const names=document.getElementById('names').value.trim(), surnames=document.getElementById('surnames').value.trim();
+ if(!names||!surnames){alert('Por favor, escribe tus nombres y apellidos.');return;}
+ student={names,surnames,course:document.getElementById('course').value.trim()||'Décimo EGB',institution:document.getElementById('institution').value.trim()||'No especificada',date:new Date().toLocaleDateString('es-EC')};
+ document.getElementById('registration').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');
+ document.getElementById('welcome').textContent=`Hola, ${student.names}. Este es tu recorrido de aprendizaje.`;document.getElementById('studentBadge').textContent=student.course;updateDashboard();
+}
+function updateDashboard(){
+ let done=results.filter(Boolean).length;document.getElementById('progressText').textContent=`${done} de 3 niveles completados`;document.getElementById('progressBar').style.width=(done/3*100)+'%';
+ for(let i=0;i<3;i++){let card=document.getElementById('levelCard'+(i+1)),btn=document.getElementById('levelBtn'+(i+1));card.classList.toggle('done',!!results[i]);card.classList.toggle('active',i===done&&!results[i]);btn.disabled=i>done;btn.textContent=results[i]?'Ver resultado':i===done?'Iniciar nivel':'Bloqueado';}
+}
+function startLevel(i){
+ if(i>0&&!results[i-1])return;currentLevel=i;let d=levels[i];
+ document.getElementById('dashboard').classList.add('hidden');document.getElementById('report').classList.add('hidden');document.getElementById('activity').classList.remove('hidden');
+ document.getElementById('activityLevel').textContent=`NIVEL ${i+1} · ${['BÁSICO','MEDIO','AVANZADO'][i]}`;document.getElementById('activityTitle').textContent=d.title;document.getElementById('activitySubtitle').textContent=d.subtitle;document.getElementById('activityTags').innerHTML=`<span class="pill">${d.area}</span><span class="pill">4 preguntas · 10 puntos</span>`;
+ document.getElementById('caseText').innerHTML=`<strong>${d.caseTitle}</strong><br>${d.caseText}<br><br><b>Competencia:</b> ${d.competency}`;
+ let form=document.getElementById('quizForm');form.innerHTML='';
+ d.questions.forEach((q,qi)=>{let div=document.createElement('div');div.className='question';div.innerHTML=`<h4>${qi+1}. ${q.q}</h4>`+q.opts.map((o,oi)=>`<label class="option"><input type="radio" name="q${qi}" value="${oi}"><span>${o}</span></label>`).join('');form.appendChild(div);});
+ document.getElementById('levelFeedback').innerHTML='';document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='Enviar respuestas';
+ if(results[i]){document.getElementById('submitBtn').disabled=true;document.getElementById('submitBtn').textContent='Nivel ya completado';document.getElementById('levelFeedback').innerHTML=`<div class="feedback good">Este nivel ya fue completado con ${results[i].score.toFixed(1)}/10. Puedes consultar el reporte al finalizar los tres niveles.</div>`;}
+}
+function submitLevel(e){
+ e.preventDefault();let d=levels[currentLevel],correct=0,unanswered=0,detail=[];
+ d.questions.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`);if(!chosen){unanswered++;detail.push({ok:false,why:'No se seleccionó una respuesta.'});}else{let ans=Number(chosen.value),key=q.fix!==undefined?q.fix:q.a,ok=ans===key;if(ok)correct++;detail.push({ok,why:q.why});}});
+ if(unanswered){alert('Responde las cuatro preguntas antes de enviar.');return;}
+ let score=correct/4*10;results[currentLevel]={score,correct,detail,date:new Date().toLocaleDateString('es-EC')};
+ document.getElementById('submitBtn').disabled=true;document.getElementById('submitBtn').textContent='Nivel completado';
+ let feedback=score>=8?'¡Excelente desempeño! Demuestras dominio de los aprendizajes evaluados.':score>=6?'Buen avance. Has comprendido varios elementos, pero todavía puedes fortalecer algunos aprendizajes.':'Este resultado muestra aprendizajes que necesitan refuerzo. Revisa las explicaciones y conversa con tu docente.';
+ document.getElementById('levelFeedback').innerHTML=`<div class="feedback ${score>=7?'good':'needs'}"><b>Resultado: ${score.toFixed(1)}/10</b><br>${feedback}<br><br>${detail.map((x,i)=>`<div>${x.ok?'✓':'•'} Pregunta ${i+1}: ${x.why}</div>`).join('')}</div><div class="actions"><button class="primary" onclick="continueAfterLevel()">Continuar</button></div>`;
+}
+function continueAfterLevel(){document.getElementById('activity').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');updateDashboard();if(results.every(Boolean))showReport();}
+function backToDashboard(){document.getElementById('activity').classList.add('hidden');document.getElementById('report').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');updateDashboard();if(results.every(Boolean))showReport();}
+function showReport(){
+ document.getElementById('dashboard').classList.add('hidden');document.getElementById('report').classList.remove('hidden');
+ let avg=results.reduce((a,b)=>a+b.score,0)/3,totalCorrect=results.reduce((a,b)=>a+b.correct,0);
+ document.getElementById('reportIdentity').innerHTML=`<p><b>Estudiante:</b> ${escapeHtml(student.names+' '+student.surnames)}<br><b>Curso:</b> ${escapeHtml(student.course)}<br><b>Institución:</b> ${escapeHtml(student.institution)}<br><b>Fecha de emisión:</b> ${new Date().toLocaleDateString('es-EC')}</p>`;
+ document.getElementById('reportMetrics').innerHTML=`<div class="metric"><strong>${avg.toFixed(1)}/10</strong><span>Promedio general</span></div><div class="metric"><strong>${totalCorrect}/12</strong><span>Respuestas correctas</span></div><div class="metric"><strong>3/3</strong><span>Niveles completados</span></div>`;
+ document.getElementById('reportRows').innerHTML=results.map((r,i)=>`<tr><td>${levels[i].title}</td><td>${r.score.toFixed(1)}/10</td><td>${r.score>=8?'Alto':r.score>=6?'En desarrollo':'Requiere refuerzo'}</td><td>Completado</td></tr>`).join('');
+ let fb=levels.map((l,i)=>{let r=results[i],status=r.score>=8?'Fortaleza':r.score>=6?'En desarrollo':'Necesita refuerzo';return `<div class="casebox"><b>${l.title} · ${r.score.toFixed(1)}/10 — ${status}</b><br><b>Áreas curriculares:</b> ${l.area}<br><b>Competencia:</b> ${l.competency}<br><b>Retroalimentación:</b> ${r.score>=8?'El estudiante respondió correctamente la mayoría de situaciones y evidencia comprensión y aplicación de los aprendizajes evaluados.':r.score>=6?'El estudiante muestra avances parciales. Se recomienda revisar los procedimientos y justificar las decisiones con evidencias.':'Se recomienda retomar los conceptos fundamentales, resolver ejercicios guiados y explicar paso a paso el razonamiento utilizado.'}</div>`;}).join('');
+ document.getElementById('reportFeedback').innerHTML=fb;
+ document.getElementById('reportRecommendations').innerHTML=`<li>Revisar las explicaciones de las preguntas que tuvieron respuestas incorrectas.</li><li>Resolver nuevos casos del entorno familiar, escolar y comunitario.</li><li>Explicar con argumentos las decisiones y los procedimientos utilizados.</li><li>Realizar una actividad de refuerzo con acompañamiento docente según las destrezas priorizadas.</li>`;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
